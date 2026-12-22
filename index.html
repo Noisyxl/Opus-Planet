@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Opus Planet</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="A community gallery website of films, games and simulations made with Claude Opus 5.6, opening on a slowly turning planet tiled with live clips that unwinds into a spiral, then a large video player, a page of facts on Opus 5.6, a page on Sonnet 5.6 with a side by side comparison, and a searchable library of open source repositories. Classic editorial look on warm paper with a serif title.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -30,15 +31,15 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}n
 .pl{position:relative;height:285svh;margin-top:-65px}.pin{position:sticky;top:0;height:100svh;min-height:540px;overflow:clip}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.pin canvas:active{cursor:grabbing}
 .t1,.t2{position:absolute;inset-inline:0;text-align:center;padding-inline:16px;pointer-events:none}
-.pin{--d:min(76svh,48vw)}.t1{inset:64px 0 0;padding:0;will-change:opacity}.t1 h1{position:absolute;inset:0 0 56px;display:grid;grid-template-columns:1fr var(--d) 1fr;align-items:center;font-size:min(calc((100vw - var(--d))/5.1),36svh);letter-spacing:-.05em;line-height:1;white-space:nowrap}.t1 h1 span{will-change:transform}.t1 h1 span:first-child{grid-column:1;justify-self:end;margin-right:2.2vw;transform:translateX(calc(var(--o,0vw)*-1))}.t1 h1 span:last-child{grid-column:3;justify-self:start;margin-left:2.2vw;transform:translateX(var(--o,0vw))}
-#gb{position:absolute;left:50%;top:calc(64px + (100% - 120px)/2);width:var(--d);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;visibility:hidden}
-.t1 p{position:absolute;inset:auto 0 clamp(16px,2.6svh,26px);margin:0 auto;padding-inline:16px;font-size:clamp(16px,1.4vw,20px);color:var(--mute);max-width:none;text-wrap:balance}
+.pin{--h:64px;--f:min(20.5svh,24vw);--d:min(calc(76.5svh - 84px),92vw);--g:1.5svh}.t1{inset:var(--h) 0 0;padding:0;will-change:opacity}.t1 h1{position:absolute;inset:var(--g) 0 auto;font-size:var(--f);letter-spacing:-.05em;line-height:1;white-space:nowrap}.t1 h1 span{display:inline-block;will-change:transform}.t1 h1 span:first-child{transform:translateX(calc(var(--o,0vw)*-1))}.t1 h1 span:last-child{transform:translateX(var(--o,0vw))}
+#gb{position:absolute;left:50%;top:calc(var(--h) + var(--g) + var(--f)*1.03);width:var(--d);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;visibility:hidden}
+.t1 p{position:absolute;left:clamp(16px,3vw,48px);bottom:clamp(18px,3svh,32px);margin:0;text-align:left;font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:var(--mute);max-width:24ch}
 .t2{will-change:transform,opacity;top:50%;transform:translateY(-50%);opacity:0;visibility:hidden}.t2 h2{font-size:clamp(44px,7.4vw,124px);letter-spacing:-.045em;line-height:.94}.t2 button{pointer-events:auto;margin-top:clamp(18px,3svh,32px);min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg);border-radius:4px;font-weight:500}
 .tip{position:absolute;left:0;top:0;pointer-events:none;background:#191512;color:#f7f2e8;font-weight:500;font-size:15px;padding:7px 12px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .15s}
 .pl.flat{height:auto;margin:0}.flat .pin{position:static;height:auto;min-height:0;padding-block:56px 12px}.flat .t1,.flat .t1 h1,.flat .t1 p{position:static;display:block}.flat canvas,.flat .t2,.flat .tip{display:none}
 .pl.calm{height:100svh}
-@media(max-aspect-ratio:11/10){.pin{--d:min(94vw,58svh)}.t1 h1{display:block;inset:clamp(24px,5svh,56px) 0 auto;font-size:min(23vw,17svh)}.t1 h1 span:nth-child(n){display:inline-block;margin:0}#gb{top:58%}}
-@media(max-width:640px){.pl{margin-top:-97px}.t1{top:97px}}
+@media(max-aspect-ratio:11/10){.pin{--g:4svh}.t1 p{inset-inline:16px;max-width:none;text-align:center;text-wrap:balance}}
+@media(max-width:640px){.pl{margin-top:-97px}.pin{--h:97px}}
 </style>
 <div class="pl" id="pl"><div class="pin" id="pin"><div class="t1" id="t1"><h1><span>Opus</span> <span>5.6</span></h1><p>Films, games and simulations people made with Anthropic’s new model.</p></div>
 <div id="gb"></div><canvas id="gl" aria-hidden="true"></canvas>
