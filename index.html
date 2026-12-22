@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus Planet</title>
+<meta name="claude:search" content="A community gallery website of films, games and simulations made with Claude Opus 5.6, opening on a slowly turning planet tiled with live clips that unwinds into a spiral, then a large video player, a page of facts on Opus 5.6, a page on Sonnet 5.6 with a side by side comparison, and a searchable library of open source repositories. Classic editorial look on warm paper with a serif title.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#171512);--card:light-dark(#fff,#211e1a);--ink:light-dark(#191816,#f3efe6);--mute:light-dark(#6a655b,#aaa294);--line:light-dark(#ddd7ca,#38332c);--acc:light-dark(#b8481f,#ee8a64);--dark:#1a1714}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:24px;letter-spacing:-.015em}p{margin:0;max-width:66ch}a{color:inherit}
+code,.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}.mu{color:var(--mute)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}section{padding-block:clamp(48px,7vw,92px)}
+[data-view]{display:none}[data-view].on{display:block}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:28px;height:64px}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 21px "Source Serif 4",serif;letter-spacing:-.02em;white-space:nowrap}.logo svg{width:26px;height:26px;color:var(--acc)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav a{flex:none;text-decoration:none;color:var(--mute);padding:20px 12px 18px;border-bottom:2px solid transparent;font-weight:500;font-size:15px}nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
+@media(max-width:640px){header .w{flex-wrap:wrap;height:auto;padding-block:12px 0;gap:0}nav{width:100%;margin:0 -12px}nav a{padding:12px 12px 10px}}
+</style>
+<style>header .wide{max-width:1640px;padding-inline:clamp(16px,3vw,48px)}</style><header><div class="w wide"><a class="logo" href="#works"><svg viewBox="-12 -12 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" id="spk"></g></svg>Opus Planet</a>
+<nav aria-label="Sections"><a href="#works">Works</a><a href="#opus">Opus 5.6</a><a href="#sonnet">Sonnet 5.6</a><a href="#repos">Repos</a></nav></div></header>
+<main>
+<div data-view="works">
+<style>
+.pl{position:relative;height:265svh;margin-top:-65px}.pin{position:sticky;top:0;height:100svh;min-height:540px;overflow:clip}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.pin canvas:active{cursor:grabbing}
+.t1,.t2{position:absolute;inset-inline:0;text-align:center;padding-inline:16px;pointer-events:none}
+.t1{top:clamp(84px,12.5svh,132px)}.t1 h1{font-size:min(20vw,31svh,330px);letter-spacing:-.055em;line-height:.86;white-space:nowrap}.t1 p{margin:min(4.6vw,7svh,74px) auto 0;font-size:clamp(16px,1.5vw,21px);color:var(--mute);max-width:70ch;text-wrap:balance}
+.t2{top:50%;transform:translateY(-50%);opacity:0;visibility:hidden}.t2 h2{font-size:clamp(44px,7.4vw,124px);letter-spacing:-.045em;line-height:.94}.t2 button{pointer-events:auto;margin-top:clamp(18px,3svh,32px);min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg);border-radius:4px;font-weight:500}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:#191512;color:#f7f2e8;font-weight:500;font-size:15px;padding:7px 12px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.pl.flat{height:auto;margin:0}.flat .pin{position:static;height:auto;min-height:0;padding-block:56px 12px}.flat .t1{position:static}.flat canvas,.flat .t2,.flat .tip{display:none}
+.pl.calm{height:100svh}
+@media(max-width:640px){.pl{margin-top:-97px}.t1{top:124px}.t1 h1{font-size:24.5vw}}
+</style>
+<div class="pl" id="pl"><div class="pin" id="pin"><div class="t1" id="t1"><h1>Opus 5.6</h1><p>Films, games and simulations people made with Anthropic’s new model.</p></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="t2" id="t2"><h2>15 works.<br>One model.</h2><button id="toall">See all works</button></div><div class="tip" id="tip"></div></div></div>
+<style>
+.wide{max-width:1640px;margin:0 auto;padding-inline:clamp(16px,3vw,48px)}.hero{padding-block:clamp(56px,8vw,120px) 40px}.hero h2{margin-bottom:28px}.hero h2,.bar h2{font-size:clamp(44px,7vw,108px);letter-spacing:-.045em;line-height:.95}
+.stage{position:relative;aspect-ratio:16/8.2;background:var(--dark);border-radius:8px;overflow:hidden;width:100%;display:block;padding:0}.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .cap{position:absolute;inset:auto 0 0;padding:90px clamp(16px,2.6vw,32px) clamp(14px,2vw,26px);background:linear-gradient(transparent,rgba(12,10,8,.78));color:#fff;display:flex;justify-content:space-between;align-items:end;gap:20px;text-align:left}.cap b{font:500 clamp(24px,3.4vw,42px)/1.05 "Source Serif 4",serif;letter-spacing:-.02em;display:block}.cap span{opacity:.86}.cap i{flex:none;font-style:normal;font-weight:500;border:1px solid rgba(255,255,255,.55);padding:9px 16px;border-radius:4px}
+.film{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-block:4px}.film button{flex:1 0 96px;scroll-snap-align:start;padding:0;border-radius:4px;overflow:hidden;position:relative;aspect-ratio:16/9;opacity:.5;transition:opacity .3s}.film button[aria-pressed=true],.film button:hover{opacity:1}.film img{width:100%;height:100%;object-fit:cover;display:block}.film u{position:absolute;left:0;bottom:0;height:3px;width:0;background:#e8643a}
+@media(max-width:760px){.stage{aspect-ratio:4/4.2}.cap i{display:none}}
+</style>
+<section class="hero wide"><h2>Now playing</h2><button class="stage" id="stage" aria-label="Open this work"><img id="simg" alt=""><video id="svid" muted playsinline preload="metadata"></video><span class="cap"><span><b id="st"></b><span id="sd"></span></span><i>Watch in full</i></span></button>
+<div class="film" id="film"></div></section>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}.fl{display:flex;flex-wrap:wrap;gap:6px}.fl button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;color:var(--mute);font-weight:500;font-size:15px}.fl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 20px}.wk{align-self:start;grid-column:span 2;text-align:left;padding:0;display:block}.wk.big{grid-column:span 3}.wk .th{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--dark);display:block}.wk img,.wk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.wk:hover img{transform:scale(1.03)}.wk .du{position:absolute;right:8px;bottom:8px;background:rgba(15,12,10,.78);color:#fff;font-size:13px;padding:2px 7px;border-radius:3px}.wk h3{margin-top:13px}.wk p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:860px){.wk,.wk.big{grid-column:span 3}}@media(max-width:540px){.wk,.wk.big{grid-column:span 6}}
+</style>
+<section class="wide" id="aw" style="padding-top:24px"><div class="bar"><h2>All works</h2><div class="fl" id="fl" role="group" aria-label="Filter works"></div></div><div class="grid" id="grid"></div></section>
+<style>
+.sh{background:var(--dark);color:#f5f0e6}.sh .wide{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}.sh video{width:100%;border-radius:8px;display:block;background:#f7f5f0;aspect-ratio:4/5}.sh h2{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.045em;line-height:.95}.sh p{color:#c9c0b1;margin-top:18px;font-size:17px}
+@media(max-width:800px){.sh .wide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="sh"><section class="wide"><video controls playsinline preload="none" poster="p/showcase.jpg" src="v/showcase.mp4"></video><div><h2>The showcase film</h2><p>Seven works in 35 seconds. Each shot starts as an outline with code, then turns into the finished clip. It ends on twenty repositories you can build with.</p><p>The code on screen is an illustration, not the makers’ own source.</p></div></section></div>
+<style>
+.ring{position:relative;height:430px;margin-top:20px;overflow:clip}.ring svg{position:absolute;inset:0;width:100%;height:100%}.rc{position:absolute;left:50%;top:50%;width:250px;margin:-66px 0 0 -125px;background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:0 14px 34px rgba(40,30,15,.10)}.rc b{display:block;padding:9px 14px;font-weight:600;border-bottom:1px solid var(--line)}.rc.on b{background:#191816;color:#fff}.rc p{display:flex;justify-content:space-between;padding:7px 14px;font-size:14px}.rc p+p{border-top:1px solid var(--line)}
+</style>
+<section class="wide"><h2 style="font-size:clamp(44px,6.4vw,100px);letter-spacing:-.045em;line-height:.95">From prompt to sale</h2><p class="mu" style="margin-top:14px;font-size:17px">One way a studio of one could run: a sentence goes in, a film comes out, and the film finds the next client. An idea to try, not a record of real deals.</p><div class="ring" id="ring"><svg></svg></div></section>
+</div>
+<style>
+.ph{padding-block:clamp(36px,6vw,76px) 0}.ph h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.04em}.ph>p{font-size:clamp(18px,2vw,22px);line-height:1.45;margin-top:20px;color:var(--mute)}
+.fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:44px}.fig div{padding:22px 20px 24px 0}.fig div+div{border-left:1px solid var(--line);padding-left:20px}.fig b{display:block;font:500 clamp(30px,4vw,50px)/1.1 "Source Serif 4",serif;letter-spacing:-.03em}.fig span{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}.pt{display:grid;gap:22px}.pt div{border-top:1px solid var(--line);padding-top:16px}.pt p{color:var(--mute);margin-top:6px}
+pre{background:var(--dark);color:#f1eadd;border-radius:6px;padding:20px;overflow-x:auto;font:14px/1.7 "JetBrains Mono",monospace;margin:0}.cp{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;font-weight:500;font-size:15px;margin-bottom:12px}
+.src{margin-top:32px;font-size:15px;color:var(--mute)}
+.br{display:grid;gap:18px;margin-top:28px}.br .r{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 28px;align-items:center;border-top:1px solid var(--line);padding-top:16px}.br i{display:flex;align-items:center;gap:12px;font-style:normal;font-size:15px;margin-block:4px}.br i u{display:block;height:20px;border-radius:2px;background:var(--acc);text-decoration:none}.br i.s u{background:var(--mute)}.br em{font-style:normal;white-space:nowrap}
+.tb{width:100%;border-collapse:collapse;margin-top:28px}.tb th,.tb td{text-align:left;padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}.tb th{font-weight:600}.tb td:first-child{color:var(--mute)}
+@media(max-width:760px){.fig{grid-template-columns:repeat(2,minmax(0,1fr))}.fig div:nth-child(3){border-left:0;padding-left:0}.fig div:nth-child(n+3){border-top:1px solid var(--line)}.two,.br .r{grid-template-columns:minmax(0,1fr)}.tb{font-size:14px}}
+</style>
+<div data-view="opus"><div class="w ph"><h1>Opus 5.6</h1><p>Anthropic’s newest Opus, released on 21 December 2026 at the same price as Opus 5.5. The biggest step is in what it can see and build: simulations, 3D models, visual web work, and video made through code.</p>
+<div class="fig"><div><b>1M</b><span>tokens of context</span></div><div><b>$4</b><span>per million tokens in</span></div><div><b>$20</b><span>per million tokens out</span></div><div><b>5 of 5</b><span>jigsaw puzzles solved by mouse; Opus 5.5 solved none</span></div></div></div>
+<section class="w two"><div><h2>Why the clips look like this</h2><p class="mu" style="margin-top:18px">These works need a model that keeps track of space: where the light is, what hides behind what, how a wave folds. Anthropic lists vision and spatial awareness among the main gains.</p></div><div class="pt"><div><h3>3D and simulation</h3><p>Models, scenes and physics written as code, then rendered. The house on this site went from a blueprint to a printed model.</p></div><div><h3>Checking its own work</h3><p>It reads sources more closely and does more to verify a result before handing it over.</p></div><div><h3>Long coding jobs</h3><p>57.6% on FrontierCode 2.0 at Xhigh effort and 73.0% on Terminal-Bench 4.1, by Anthropic’s report.</p></div><div><h3>Where you get it</h3><p>All paid Claude plans, the API, AWS, Google Cloud and Microsoft Foundry.</p></div></div></section>
+<section class="w" style="padding-top:0"><h2>Call it from code</h2><div style="margin-top:22px"><button class="cp" data-copy="co">Copy</button><pre id="co">from anthropic import Anthropic
+
+client = Anthropic()
+msg = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=8000,
+    messages=[{"role": "user", "content":
+        "Write a three.js scene: one rally car, wet forest road, rain, low sun."}],
+)
+print(msg.content)</pre></div><p class="src">Source: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic’s announcement</a>. Benchmarks are the company’s own figures.</p></section></div>
+<div data-view="sonnet"><div class="w ph"><h1>Sonnet 5.6</h1><p>The everyday model, released the same day. It costs half as much as Opus 5.6 and is what everyone on the free plan now gets.</p>
+<div class="fig"><div><b>$2</b><span>per million tokens in</span></div><div><b>$10</b><span>per million tokens out</span></div><div><b>1M</b><span>tokens of context</span></div><div><b>Free</b><span>the default model on the free plan</span></div></div></div>
+<section class="w two"><div><h2>Careful with long, dull work</h2><p class="mu" style="margin-top:18px">Reports, reviews and bug fixes, done many times a day. In Anthropic’s tests it misses far less than Sonnet 5.5.</p></div><div class="pt"><div><h3>94% of planted errors found</h3><p>In an audit of 540 pages. Sonnet 5.5 found 65%.</p></div><div><h3>All 1,048 slide edits correct</h3><p>Sonnet 5.5 missed 44 of them.</p></div><div><h3>34% more design bugs fixed</h3><p>Compared with Sonnet 5.5.</p></div></div></section>
+<section class="w" style="padding-top:0"><h2>Opus or Sonnet</h2><div class="br" id="br"></div>
+<table class="tb"><thead><tr><th></th><th>Opus 5.6</th><th>Sonnet 5.6</th></tr></thead><tbody><tr><td>Pick it for</td><td>3D, films, games, hard code</td><td>Reports, reviews, quick fixes</td></tr><tr><td>Plans</td><td>All paid plans</td><td>Free and paid</td></tr><tr><td>Longest answer</td><td>128K tokens</td><td>128K tokens</td></tr><tr><td>Model ID</td><td><code>claude-opus-5-6</code></td><td><code>claude-sonnet-5-6</code></td></tr></tbody></table>
+<p class="src">Source: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic’s announcement</a>; answer length from <a href="https://computingforgeeks.com/claude-opus-5-6-sonnet-5-6-released-features-benchmarks/">ComputingForGeeks</a>.</p></section></div>
+<style>
+.se{width:100%;max-width:420px;height:48px;padding:0 16px;font-size:16px;border:1px solid var(--line);border-radius:4px;background:var(--card)}.gr{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px 40px;border-top:1px solid var(--line);padding-block:30px}.gr p{color:var(--mute);font-size:15px;margin-top:6px}.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.rl a{display:block;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line)}.rl b{font-weight:600}.rl a:hover b{color:var(--acc)}.rl span{display:block;color:var(--mute);font-size:15px}.rl code{color:var(--mute);font-size:13px}
+@media(max-width:760px){.gr,.rl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-view="repos"><div class="w ph"><h1>Repos</h1><p id="rn"></p></div><section class="w" style="padding-top:36px"><div class="bar"><input class="se" id="q" type="search" placeholder="Search repos" aria-label="Search repos"><button class="cp" id="ca" style="margin:0">Copy all links</button></div><div id="rl"></div></section></div>
+</main>
+<style>footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--mute);font-size:15px}
+dialog{border:0;padding:0;width:min(1180px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);border-radius:8px;overflow:auto}dialog::backdrop{background:rgba(14,12,10,.82)}dialog video{display:block;width:100%;max-height:70dvh;background:#000}.di{padding:20px clamp(16px,2.6vw,28px) 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}.di h2{font-size:clamp(26px,3.4vw,38px)}.di p{color:var(--mute);margin-top:6px}.db{display:flex;flex-wrap:wrap;gap:8px}.db>*{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;font-weight:500;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}.db .x{background:var(--ink);color:var(--bg)}</style>
+<footer><div class="wide"><p>A community gallery, not an Anthropic site. Clips belong to their makers; open any clip to find the original post on X.</p></div></footer>
+<dialog id="dg" aria-labelledby="dt"><video id="dv" controls playsinline></video><div class="di"><div><h2 id="dt"></h2><p id="dd"></p></div><div class="db"><button id="pv">Previous</button><button id="nx">Next</button><a id="dx" target="_blank" rel="noopener">Original on X</a><button class="x" id="cl">Close</button></div></div></dialog>
+<script>{
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+$('#spk').innerHTML=[...Array(12)].map((_,i)=>{const a=i/12*6.2832,l=i%2?8.8:10.6;return `<line x1="${1.6*Math.cos(a)}" y1="${1.6*Math.sin(a)}" x2="${l*Math.cos(a)}" y2="${l*Math.sin(a)}"/>`}).join('');
+// id, title, text, group, post, hero start (s), length
+const W=[['rally','Rally film','A rally car in the rain, then taken apart down to the frame.','Film','2135180140103790744',20.6,'0:45'],
+['whale','Shifting worlds','One whale swims through comic, cosmos and neon city.','Game','2135185215928823810',7.4,'0:48'],
+['suneater','Suneater','A chase across the dunes with a sandworm the size of a city.','Game','2135265955614019751',28,'0:38'],
+['blackhole','Black hole at breakfast','It opens over the table and pulls the kitchen in.','Simulation','2135134098155008011',18.5,'0:30'],
+['pelican','Pelican on a bike','A short film with rain, snow, a pier and a leap.','Film','2135100921264971953',80.5,'1:52'],
+['knight','The last knight','A boss fight against a mountain of fire.','Game','2135219553596743873',34.4,'0:47'],
+['wave','The big wave','A surfing game on a wall of water.','Game','2135198349162946671',40.6,'0:56'],
+['house','Blueprint to house','A drawing becomes a 3D model, then a printed house.','3D','2135098550564348191',18.9,'0:42'],
+['slopwater','Slopwater','A small submarine in a very strange sea.','Film','2135100311656366451',35.2,'1:24'],
+['shooter','Neon shooter','Glass that breaks, rain, and a street on fire.','Game','2135111025188065743',45.8,'0:50'],
+['snowbody','Snowbody','A snowboard game you steer with your own body.','Game','2135110195638628677',0.2,'0:22'],
+['ants','Ant colony','Life inside the nest, seen up close.','Simulation','2135105319038865833',40.4,'1:16'],
+['rain','Race in the rain','Two cars, spray and night lights.','Simulation','2135115179168072052',22.5,'0:30'],
+['whitehouse','White House, four seasons','One building through a day and a year.','3D','2135284601031405954',22.4,'0:44'],
+['windtunnel','Wind tunnel','Air flowing over a race car. Labelled a concept demo by its maker.','Simulation','2135130732594880566',10,'0:22']].map(a=>({id:a[0],t:a[1],d:a[2],g:a[3],x:a[4],s:a[5],l:a[6]}));
+const H=W.slice(0,9);let hi=0,vis=W;const sv=$('#svid'),si=$('#simg'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#film').innerHTML=H.map((w,i)=>`<button data-i="${i}" aria-label="${E(w.t)}"><img src="p/${w.id}.jpg" alt=""><u></u></button>`).join('');const fb=[...document.querySelectorAll('#film button')];
+const show=i=>{hi=(i+H.length)%H.length;const w=H[hi];si.src=`p/${w.id}.jpg`;$('#st').textContent=w.t;$('#sd').textContent=w.d;fb.forEach((b,j)=>{b.setAttribute('aria-pressed',j==hi);b.querySelector('u').style.width=0});sv.style.opacity=0;if(!calm){sv.src=`v/${w.id}.mp4#t=${w.s}`;sv.onloadedmetadata=()=>{sv.currentTime=w.s;if(typeof stOn!='undefined'&&stOn)sv.play().catch(()=>{})};sv.onplaying=()=>sv.style.opacity=1}};
+sv.ontimeupdate=()=>{const p=(sv.currentTime-H[hi].s)/6.5;fb[hi].querySelector('u').style.width=Math.max(0,Math.min(100,p*100))+'%';if(p>=1||sv.ended)show(hi+1)};sv.onended=()=>show(hi+1);
+$('#film').onclick=e=>{const b=e.target.closest('button');b&&show(+b.dataset.i)};$('#stage').onclick=()=>open(H[hi].id,H);
+const gs=['All',...new Set(W.map(w=>w.g))];$('#fl').innerHTML=gs.map((g,i)=>`<button aria-pressed="${!i}">${g}</button>`).join('');
+const draw=g=>{vis=g=='All'?W:W.filter(w=>w.g==g);const r=vis.length%3;$('#grid').innerHTML=vis.map((w,i)=>`<button class="wk${(vis.length>4&&r==2&&i<2)||vis.length==2||vis.length==4?' big':''}" data-id="${w.id}"><span class="th"><img src="p/${w.id}.jpg" alt="" loading="lazy"><span class="du m">${w.l}</span></span><h3>${E(w.t)}</h3><p>${E(w.d)}</p></button>`).join('')};draw('All');
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#fl').children].forEach(c=>c.setAttribute('aria-pressed',c==b));draw(b.textContent)};
+$('#grid').onclick=e=>{const b=e.target.closest('.wk');b&&open(b.dataset.id,vis)};
+const dg=$('#dg'),dv=$('#dv');let li=W,di=0;
+const put=i=>{di=(i+li.length)%li.length;const w=li[di];dv.poster=`p/${w.id}.jpg`;dv.src=`v/${w.id}.mp4`;$('#dt').textContent=w.t;$('#dd').textContent=w.d;$('#dx').href=`https://x.com/i/status/${w.x}`;dv.play().catch(()=>{})};
+function open(id,l){li=l;sv.pause();dg.showModal();HERO.set&&HERO.set();put(l.findIndex(w=>w.id==id))}
+$('#pv').onclick=()=>put(di-1);$('#nx').onclick=()=>put(di+1);$('#cl').onclick=()=>dg.close();dg.onclick=e=>{if(e.target==dg)dg.close()};dg.onclose=()=>{dv.pause();dv.removeAttribute('src');dv.load();HERO.set&&HERO.set();if(!calm&&stOn)sv.play().catch(()=>{})};
+dg.addEventListener('keydown',e=>{if(e.target==dv)return;if(e.key=='ArrowRight')put(di+1);if(e.key=='ArrowLeft')put(di-1)});
+// planet of live clips -> spiral. One 4x4 video sheet drives every tile.
+const HERO=(()=>{const pl=$('#pl'),cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});
+if(!gl){pl.classList.add('flat');return{go(){},stop(){}}}if(calm)pl.classList.add('calm');
+const VS=`#version 300 es
+precision highp float;layout(location=0)in vec2 q;layout(location=1)in vec4 g;layout(location=2)in vec4 s;layout(location=3)in vec2 id;
+uniform mat4 P;uniform float T,spin,A,I,D,asp;uniform vec3 cam,gc;uniform float gr;uniform vec2 gs;out vec2 uv;out float fog;flat out vec2 vi;
+mat2 R(float a){float c=cos(a),n=sin(a);return mat2(c,-n,n,c);}
+float ez(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
+void main(){uv=q+.5;vi=id;
+ // globe: lat, lon, row speed, random
+ float la=g.x+q.y*gs.y,lo=g.y+spin*g.z+q.x*gs.x/max(cos(g.x),.12);
+ float sh=1.+.0*g.w;vec3 n=vec3(cos(la)*sin(lo),sin(la),cos(la)*cos(lo));
+ n.yz=R(.30)*n.yz;n.xy=R(.16)*n.xy;vec3 G=gc+n*gr*sh;
+ // spiral: angle, radius, depth, size — upright, leaning to the middle
+ float a=s.x+T*.05+D*.5,r=s.y;vec3 c=vec3(cos(a)*r*(asp>1.?mix(1.,asp,.42):.78),sin(a)*r,s.z);vec2 e=q*vec2(1.,.5625)*s.w;
+ float ty=-cos(a)*.38,tx=sin(a)*.3;vec3 S=c+vec3(e.x*cos(ty),e.y*cos(tx),e.x*sin(-ty)*1.+e.y*sin(tx));
+ float k=ez((A*1.7-g.w*.7)),ki=ez(I*1.8-g.w*.8);
+ vec3 B=mix(S*vec3(1.5,1.5,1.)+vec3(0.,0.,2.),G,ki);vec3 p=mix(B,S,k);p.z+=sin(k*3.1416)*1.1*(g.w-.35);
+ vec3 v=normalize(cam-p);float f=dot(n,normalize(cam-G));float fg=1.-smoothstep(.02,.42,f);if(f<0.)fg=.93;
+ float fs=smoothstep(-5.,-15.,s.z)*.5;fog=mix(mix(.25,fg,ki),fs,k);
+ gl_Position=P*vec4(p-cam,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 uv;in float fog;flat in vec2 vi;uniform sampler2D t;uniform vec3 bg;uniform float pick,hov;out vec4 o;
+void main(){vec2 u=uv;if(!gl_FrontFacing)u.x=1.-u.x;vec2 d=(abs(u-.5)-vec2(.5)+vec2(.035,.062))*vec2(1.,.5625);float r=length(max(d,0.))-.035;float w=fwidth(r)+1e-5;float al=1.-smoothstep(-w,w*.2,r);if(al<.02)discard;
+ if(pick>.5){float n=vi.y+1.;o=vec4(mod(n,256.)/255.,floor(n/256.)/255.,(vi.x+1.)/255.,1.);return;}
+ vec2 c=vec2(mod(vi.x,4.),floor(vi.x/4.));vec2 z=vec2(clamp(u.x,.012,.988),clamp(1.-u.y,.02,.98));vec3 x=texture(t,(c+z)/4.,-.6).rgb;
+ float h=abs(vi.y-hov)<.5?1.:0.;x=mix(x,bg,h>.5?0.:fog*(1.-h));if(hov>=0.&&h<.5)x=mix(x,bg,.16);o=vec4(x*al,al);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){pl.classList.add('flat');return{go(){},stop(){}}}gl.useProgram(pr);
+const U={};for(const n of['P','T','spin','A','I','D','asp','cam','gc','gr','gs','t','bg','pick','hov'])U[n]=gl.getUniformLocation(pr,n);
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const TW=.205,TH=TW*.5625,GP=.013,inst=[],rows=Math.floor(Math.PI/(TH+GP));let bag=[];const next=p=>{if(!bag.length){bag=[...Array(15).keys()].sort(()=>rnd()-.5);if(rnd()<.3)bag.splice(3+Math.floor(rnd()*10),0,15)}if(bag[0]===p&&bag[1]!=null)[bag[0],bag[1]]=[bag[1],bag[0]];return bag.shift()};
+let pv=-1;for(let r=0;r<rows;r++){const la=(r+.5)/rows*Math.PI-Math.PI/2;if(Math.abs(la)>1.42)continue;const n=Math.max(1,Math.floor(2*Math.PI*Math.cos(la)/(TW+GP)));for(let i=0;i<n;i++){pv=next(pv);inst.push([la,(i+(r%2)*.5)/n*2*Math.PI,1+.22*Math.sin(r*1.7),rnd(),pv])}}
+const N=inst.length,ar=new Float32Array(N*10),od=inst.map((_,i)=>i).sort(()=>rnd()-.5);
+inst.forEach((v,i)=>{const o=od[i],th=o*2*Math.PI/26.72,q=.5*Math.pow(1.175,o/27),d=14/Math.sqrt(q),e=q*.376*d;ar.set([v[0],v[1],v[2],v[3],th,e,6.2-d,.232*e,v[4],i],i*10)});
+const Q=[],NX=8,NY=4;for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const a=x/NX-.5,b=(x+1)/NX-.5,c=y/NY-.5,d=(y+1)/NY-.5;Q.push(a,c,b,c,b,d,a,c,b,d,a,d)}
+const buf=(d,l)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW)};buf(new Float32Array(Q));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+buf(ar);[[1,4,0],[2,4,16],[3,2,32]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,40,o);gl.vertexAttribDivisor(l,1)});
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);const an=gl.getExtension('EXT_texture_filter_anisotropic');an&&gl.texParameteri(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+let ready=0;const up=s=>{try{gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D);ready=1}catch(e){pl.classList.add('flat')}};
+const im=new Image();im.onload=()=>{if(!ready)up(im);wake()};im.src='p/all.jpg';
+const vd=document.createElement('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'auto'});vd.setAttribute('playsinline','');vd.setAttribute('aria-hidden','true');vd.style.cssText='position:absolute;width:2px;height:2px;opacity:0;pointer-events:none';$('#pin').append(vd);if(!calm)vd.src='v/all.mp4';
+let W0=1,H0=1,dpr=1,bg=[.97,.96,.94],on=false,raf=0,T=0,lt=0,I=calm?1:0,spin=2.2,vel=0,drag=null,moved=0,mx=0,my=0,cx=0,cy=0,sp=0,hov=-1,vt=-1,want=null,slow=0;
+const bgc=()=>{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(0,0,1,1);bg=[...c.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255)};
+const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;W0=r.width;H0=r.height;const m=slow?1:2;dpr=Math.min(m,devicePixelRatio||1);cv.width=W0*dpr;cv.height=H0*dpr;wake()};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const render=pick=>{const F=.72,as=W0/H0,fl=1/Math.tan(F/2),n=.05,f=60;gl.uniformMatrix4fv(U.P,false,[fl/as,0,0,0,0,fl,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]);
+ const A=calm?0:sm(.10,.56,sp),D=calm?0:sm(.62,1,sp);
+ // planet: horizon sits just under the title, whatever the screen
+ const dist=6.2,hh=dist*Math.tan(F/2),t1=$('#t1'),hy=(t1.offsetTop+t1.offsetHeight+Math.max(14,H0*.02))/H0,top=hh*(1-2*hy),R=Math.max(hh*as*1.75,hh*1.9);
+ const cz=-R*.80,ap=top*(dist-cz)/dist;const lift=A*0;gl.uniform3f(U.gc,0,ap-R*.985+lift,cz-(1-I)*1.5);gl.uniform1f(U.gr,R);gl.uniform2f(U.gs,TW,TH);
+ gl.uniform3f(U.cam,cx*.22,-cy*.14,dist-D*3.4);gl.uniform1f(U.T,T);gl.uniform1f(U.spin,spin);gl.uniform1f(U.A,A);gl.uniform1f(U.I,I);gl.uniform1f(U.D,D);gl.uniform1f(U.asp,Math.max(.62,as));gl.uniform3fv(U.bg,bg);gl.uniform1f(U.hov,hov);gl.uniform1f(U.pick,pick?1:0);
+ gl.drawArraysInstanced(gl.TRIANGLES,0,NX*NY*6,N);return A};
+let fb=null,fw=0,fh=0;const hit=(x,y)=>{const w=cv.width,h=cv.height;if(!fb||fw!=w||fh!=h){if(fb){gl.deleteFramebuffer(fb.f);gl.deleteRenderbuffer(fb.a);gl.deleteRenderbuffer(fb.b)}fb={f:gl.createFramebuffer(),a:gl.createRenderbuffer(),b:gl.createRenderbuffer()};fw=w;fh=h;gl.bindFramebuffer(gl.FRAMEBUFFER,fb.f);gl.bindRenderbuffer(gl.RENDERBUFFER,fb.a);gl.renderbufferStorage(gl.RENDERBUFFER,gl.RGBA8,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,fb.a);gl.bindRenderbuffer(gl.RENDERBUFFER,fb.b);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,fb.b)}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb.f);const px=Math.round(x*dpr),py=Math.round(h-y*dpr);gl.viewport(0,0,w,h);gl.enable(gl.SCISSOR_TEST);gl.scissor(px,py,1,1);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);render(true);const o=new Uint8Array(4);gl.readPixels(px,py,1,1,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.disable(gl.SCISSOR_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return o[2]?{n:o[0]+o[1]*256-1,k:o[2]-1}:null};
+const t1=$('#t1'),t2=$('#t2'),tip=$('#tip');let ft=0,fc=0;
+const frame=t=>{raf=0;const raw=(t-lt)/1000||.016,dt=Math.min(.05,raw);lt=t;if(!slow&&I>=1){ft+=raw;if(++fc==40){if(ft/40>.034){slow=1;size()}ft=fc=0}}
+ if(!calm){T+=dt;if(ready)I=Math.min(1,I+dt/2.3);if(!drag){spin+=dt*(hov>=0?.012:.055)+vel*dt;vel*=Math.exp(-dt*2.4)}}
+ const r=pl.getBoundingClientRect(),g=clamp(-r.top/Math.max(1,r.height-H0));sp+=(g-sp)*(1-Math.exp(-dt*11));if(Math.abs(g-sp)<.0004)sp=g;cx+=(mx-cx)*dt*3.5;cy+=(my-cy)*dt*3.5;
+ if(!vd.paused&&vd.readyState>1&&vd.currentTime!==vt){vt=vd.currentTime;up(vd)}
+ if(want&&!drag&&fc%3==0){const h=hit(want.x,want.y);hov=h?h.n:-1;const w=h&&W[h.k];tip.style.opacity=w?1:0;cv.style.cursor=w?'pointer':'';if(w)tip.textContent=w.t;tip.style.transform=`translate(${Math.min(W0-190,want.x+16)}px,${want.y+18}px)`}
+ gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(ready)render(false);
+ if(!calm){const a=(1-sm(.08,.24,sp))*sm(.5,.92,I),b=sm(.44,.58,sp);t1.style.opacity=a;t1.style.transform=`translateY(${-(1-a)*70}px)`;t2.style.opacity=b;t2.style.visibility=b>.02?'visible':'hidden';t2.style.transform=`translateY(-50%) scale(${.9+.1*b+.16*sm(.66,1,sp)})`}
+ if(on&&!calm)raf=requestAnimationFrame(frame)};
+const wake=()=>{if(!raf&&(on||calm))raf=requestAnimationFrame(frame)};
+cv.onpointerdown=e=>{drag={x:e.clientX,t:performance.now()};moved=0;vel=0;tip.style.opacity=0;hov=-1;if(e.pointerType=='mouse')cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(e.pointerType=='mouse'){mx=x/W0*2-1;my=y/H0*2-1;want={x,y}}if(drag){const d=e.clientX-drag.x,n=performance.now(),k=2.1/W0;moved+=Math.abs(d);spin+=d*k;vel=clamp(d*k/Math.max(.008,(n-drag.t)/1000),-3,3);drag={x:e.clientX,t:n};if(calm)wake()}};
+cv.onpointerup=e=>{if(drag&&moved<6){const r=cv.getBoundingClientRect(),h=hit(e.clientX-r.left,e.clientY-r.top);if(h&&W[h.k])open(W[h.k].id,W)}drag=null};cv.onpointercancel=()=>drag=null;cv.onpointerleave=()=>{want=null;hov=-1;tip.style.opacity=0;mx=my=0};
+t1.style.opacity=calm?1:0;$('#toall').onclick=()=>$('#aw').scrollIntoView({behavior:calm?'auto':'smooth'});cv.addEventListener('webglcontextlost',()=>pl.classList.add('flat'));
+new ResizeObserver(size).observe(cv);bgc();const re=()=>{bgc();wake()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let vis2=false,act=false;const set=()=>{const o=vis2&&act&&!dg.open&&!document.hidden;if(o==on)return;on=o;if(on){lt=performance.now();if(!calm)vd.play().catch(()=>{});wake()}else vd.pause()};
+new IntersectionObserver(e=>{vis2=e[0].isIntersecting;set()}).observe($('#pin'));document.addEventListener('visibilitychange',set);
+return{go(){act=true;set()},stop(){act=false;set()},set,dbg(o){Object.assign({},o);if(o.I!=null)I=o.I}}})();
+// live preview on hover
+let hv=null;const off=()=>{if(hv){hv.remove();hv=null}};$('#grid').addEventListener('pointerover',e=>{const b=e.target.closest('.wk');if(e.pointerType!='mouse'||calm||!b||(hv&&b.contains(hv)))return;off();const w=W.find(x=>x.id==b.dataset.id),v=hv=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,loop:true});v.style.opacity=0;v.style.transition='opacity .35s';v.src=`v/${w.id}.mp4#t=${w.s}`;v.onplaying=()=>v.style.opacity=1;b.querySelector('.th').insertBefore(v,b.querySelector('.du'));v.play().catch(()=>{})});$('#grid').addEventListener('pointerleave',off);
+// stage plays only on screen
+let stOn=false;new IntersectionObserver(e=>{stOn=e[0].isIntersecting;stOn&&!calm&&!dg.open?sv.play().catch(()=>{}):sv.pause()},{threshold:.15}).observe($('#stage'));
+// comparison bars
+$('#br').innerHTML=[['Intelligence Index, higher is better',65,59,65,''],['FrontierCode 2.0, Xhigh effort',57.6,52.1,57.6,'%'],['Price per million tokens out',20,10,20,'$']].map(r=>`<div class="r"><b>${r[0]}</b><div>${[['Opus 5.6',r[1],''],['Sonnet 5.6',r[2],'s']].map(v=>`<i class="${v[2]}"><u style="width:${v[1]/r[3]*58}%"></u><em>${r[4]=='$'?'$':''}${v[1]}${r[4]=='%'?'%':''} ${v[0]}</em></i>`).join('')}</div></div>`).join('');
+// repos
+const RP=[['Claude and agents','Start here: the tools around the model itself.',['anthropics/skills|Ready-made skills for Claude','anthropics/claude-code|Claude in your terminal','anthropics/claude-cookbooks|Recipes and worked examples','anthropics/courses|Free courses on prompting and tools','anthropics/anthropic-sdk-python|The API from Python','anthropics/anthropic-sdk-typescript|The API from TypeScript','anthropics/claude-agent-sdk-python|Build your own agents','anthropics/claude-code-action|Claude inside GitHub Actions','modelcontextprotocol/servers|Connect Claude to other apps','modelcontextprotocol/python-sdk|Write an MCP server in Python','modelcontextprotocol/typescript-sdk|Write an MCP server in TypeScript']],
+['Google','Vision, physics and rendering tools that pair well with any model.',['google-gemini/gemini-cli|Gemini in your terminal','google-ai-edge/mediapipe|Body, hand and face tracking','google-deepmind/mujoco|Accurate physics for motion','google-deepmind/mujoco_playground|Ready scenes for MuJoCo','google/filament|Real-time realistic rendering','google/material-design-icons|A very large icon set']],
+['3D and CAD','Model it, render it, print it.',['blender/blender|The full 3D studio','ahujasid/blender-mcp|Let Claude drive Blender','mrdoob/three.js|3D in the browser','pmndrs/react-three-fiber|three.js as React components','pmndrs/drei|Helpers for React Three Fiber','pmndrs/postprocessing|Bloom, depth and motion blur','patriciogonzalezvivo/lygia|Shader building blocks','openscad/openscad|Solid models written as code','CadQuery/cadquery|CAD parts in Python','FreeCAD/FreeCAD|A full CAD program']],
+['Games and physics','For worlds you can play.',['godotengine/godot|A complete game engine','BabylonJS/Babylon.js|A 3D engine for the web','playcanvas/engine|A fast WebGL game engine','phaserjs/phaser|2D games in the browser','dimforge/rapier|Fast physics in Rust and JS','taichi-dev/taichi|Fluids and particles on the GPU']],
+['Film and motion','Cut, animate and record.',['remotion-dev/remotion|Videos written in React','3b1b/manim|Maths animation from 3Blue1Brown','motion-canvas/motion-canvas|Animation in TypeScript','greensock/GSAP|Smooth animation for sites','theatre-js/theatre|Keyframes for 3D and web','FFmpeg/FFmpeg|Convert and cut any video','Zulko/moviepy|Edit video in Python','microsoft/playwright|Drive a browser and record it']],
+['Sound','Score it and caption it.',['Tonejs/Tone.js|Synths and beats in the browser','facebookresearch/audiocraft|Music from a text description','openai/whisper|Speech to text and subtitles','SYSTRAN/faster-whisper|The same, several times faster']],
+['Design and web','Pages, boards and charts.',['penpot/penpot|Open design tool for teams','excalidraw/excalidraw|Hand-drawn diagrams','shadcn-ui/ui|Clean interface components','tailwindlabs/tailwindcss|Styling in your markup','vercel/next.js|Full React websites','vitejs/vite|Fast project setup','d3/d3|Charts of any shape','processing/p5.js|Art with a few lines of code']]].map(g=>({n:g[0],d:g[1],r:g[2].map(x=>x.split('|'))}));
+const all=RP.flatMap(g=>g.r);$('#rn').textContent=`${all.length} open source projects for making work like this. They are suggestions: the makers of the clips may have used other tools.`;
+const list=q=>{q=q.trim().toLowerCase();const h=RP.map(g=>{const m=g.r.filter(r=>!q||(r.join(' ')+g.n).toLowerCase().includes(q));return m.length?`<div class="gr"><div><h3>${g.n}</h3><p>${g.d}</p></div><div class="rl">${m.map(r=>`<a href="https://github.com/${r[0]}" target="_blank" rel="noopener"><b>${r[0].split('/')[1]}</b> <code>${r[0].split('/')[0]}</code><span>${r[1]}</span></a>`).join('')}</div></div>`:''}).join('');$('#rl').innerHTML=h||'<p class="mu">Nothing matches. Try “3D” or “video”.</p>'};list('');$('#q').oninput=e=>list(e.target.value);
+const copy=(b,t)=>navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1400)}).catch(()=>{b.textContent='Select and copy by hand'});
+$('#ca').onclick=e=>copy(e.target,all.map(r=>'https://github.com/'+r[0]).join('\n'));document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,$('#'+b.dataset.copy).textContent));
+addEventListener('claude:export',e=>{e.detail.setRows('#grid',W.map(w=>({Work:w.t,About:w.d,Kind:w.g,Post:`https://x.com/i/status/${w.x}`})))});
+// ring
+const rg=$('#ring'),N=[['Prompt','type','short text','length','1 sentence'],['Render','model','Opus 5.6','progress','100%'],['Film','format','1080p','quality','checked'],['Clients','market','car brands','reply','yes'],['Offer','sample','your film','status','sent'],['Sale','contract','signed','next','new prompt']];
+rg.insertAdjacentHTML('beforeend',N.map(n=>`<div class="rc"><b>${n[0]}</b><p class="m"><span class="mu">${n[1]}</span>${n[2]}</p><p class="m"><span class="mu">${n[3]}</span>${n[4]}</p></div>`).join(''));const rc=[...rg.querySelectorAll('.rc')];let pos=0,seen=false;
+const io=x=>x*x*(3-2*x),place=()=>{const w=rg.clientWidth;if(!w)return;const rx=Math.min(430,w/2-(w<700?70:130)),ry=130,k=w<700?.62:1,b=Math.floor(pos),f=pos-b,p=b+(f>.6?io((f-.6)/.4):0);rg.querySelector('svg').innerHTML=`<ellipse cx="${w/2}" cy="215" rx="${rx}" ry="${ry}" fill="none" stroke="currentColor" opacity=".25" stroke-width="1.5"/>`;rc.forEach((e,i)=>{const a=Math.PI/2-(i-p)*Math.PI/3,d=(1+Math.sin(a))/2,s=k*(.6+.4*d);e.style.transform=`translate(${Math.cos(a)*rx}px,${Math.sin(a)*ry}px) scale(${s})`;e.style.zIndex=Math.round(d*10);e.style.opacity=.45+.55*d;const q=Math.abs(((i-p)%6+9)%6-3);e.classList.toggle('on',q<.5)})};
+let lt=0;const tick=t=>{if(seen&&!calm){pos+=Math.min(.05,(t-lt)/1000)/1.5;place()}lt=t;requestAnimationFrame(tick)};place();requestAnimationFrame(tick);
+const seeR=new IntersectionObserver(e=>seen=e[0].isIntersecting);seeR.observe(rg);const roR=new ResizeObserver(place);roR.observe(rg);
+// views
+const views=['works','opus','sonnet','repos'],go=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'works';document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('on',e.dataset.view==v));document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v=='works'){HERO.go();place()}else{HERO.stop();sv.pause()};scrollTo({top:0,behavior:'instant'})};addEventListener('hashchange',go);show(0);go();
+}</script></body></html>
